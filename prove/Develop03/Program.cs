@@ -1,30 +1,16 @@
-using System;
-using System.Collections.Generic;
-
 // EXCEEDING REQUIREMENTS:
-// 1. The program has a small library of scriptures and picks one at random.
-// 2. HideRandomWords only selects words that are not already hidden,
+// 1. Scriptures are loaded from a file (scriptures.txt) into a library, and one is picked at random.
+// 2. The user chooses a difficulty, which sets how many words are hidden each time Enter is pressed.
+// 3. HideRandomWords only selects words that are not already hidden,
 //    so every press of Enter makes visible progress (stretch challenge).
 
 class Program
 {
     static void Main(string[] args)
     {
-        List<Scripture> library = new List<Scripture>
-        {
-            new Scripture(
-                new Reference("John", 3, 16),
-                "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."),
-            new Scripture(
-                new Reference("Proverbs", 3, 5, 6),
-                "Trust in the Lord with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."),
-            new Scripture(
-                new Reference("2 Nephi", 2, 25),
-                "Adam fell that men might be; and men are, that they might have joy.")
-        };
-
-        Random random = new Random();
-        Scripture scripture = library[random.Next(library.Count)];
+        ScriptureLibrary library = new ScriptureLibrary("scriptures.txt");
+        Scripture scripture = library.GetRandomScripture();
+        int wordsToHide = ChooseDifficulty();
 
         while (true)
         {
@@ -32,7 +18,6 @@ class Program
             Console.WriteLine(scripture.GetDisplayText());
             Console.WriteLine();
 
-            // End #1: every word is hidden
             if (scripture.IsCompletelyHidden())
             {
                 break;
@@ -41,13 +26,32 @@ class Program
             Console.Write("Press enter to continue or type 'quit' to finish: ");
             string input = Console.ReadLine() ?? "";
 
-            // End #2: the user types quit
             if (input.Trim().ToLower() == "quit")
             {
                 break;
             }
 
-            scripture.HideRandomWords(3);
+            scripture.HideRandomWords(wordsToHide);
         }
+    }
+
+    private static int ChooseDifficulty()
+    {
+        Console.WriteLine("Choose a difficulty:");
+        Console.WriteLine("1. Easy (hide 2 words at a time)");
+        Console.WriteLine("2. Medium (hide 3 words at a time)");
+        Console.WriteLine("3. Hard (hide 5 words at a time)");
+        Console.Write("> ");
+        string choice = Console.ReadLine();
+
+        if (choice == "1")
+        {
+            return 2;
+        }
+        if (choice == "3")
+        {
+            return 5;
+        }
+        return 3;
     }
 }
