@@ -1,38 +1,32 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
 
 class FileManager
 {
-    public static void SaveToFile(List<Entry> entries)
-    {
-        Console.WriteLine("Saving to file...");
-        string filename = "entries.txt";
+    private const string Separator = "~|~";
 
+    public void SaveToFile(string filename, List<Entry> entries)
+    {
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
             foreach (Entry e in entries)
             {
-                outputFile.WriteLine($"{e._date}||{e._promp_text}||{e._entry_text}");
+                outputFile.WriteLine($"{e._date}{Separator}{e._promptText}{Separator}{e._entryText}{Separator}{e._mood}");
             }
         }
     }
 
-    public static List<Entry> ReadFromFile()
+    public List<Entry> LoadFromFile(string filename)
     {
-        Console.WriteLine("Reading list from file...");
         List<Entry> entries = new List<Entry>();
-        string filename = "people.txt";
 
-        string[] lines = File.ReadAllLines(filename);
-
-        foreach (string line in lines)
+        foreach (string line in File.ReadAllLines(filename))
         {
-            string[] parts = line.Split("||");
+            string[] parts = line.Split(Separator);
             Entry newEntry = new Entry();
             newEntry._date = parts[0];
-            newEntry._promp_text = parts[1];
-            newEntry._entry_text = parts[2];
+            newEntry._promptText = parts[1];
+            newEntry._entryText = parts[2];
+            newEntry._mood = parts.Length > 3 ? parts[3] : "?";
             entries.Add(newEntry);
         }
 

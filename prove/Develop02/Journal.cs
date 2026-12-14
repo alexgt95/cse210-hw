@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 class Journal
 {
     public List<Entry> _entries = new List<Entry>();
@@ -16,11 +13,6 @@ class Journal
         {
             e.Display();
         }
-    }
-
-    public void ClearJournal()
-    {
-        _entries.Clear();
     }
 
     public List<Entry> GetEntries()
